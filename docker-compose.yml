@@ -1,0 +1,15 @@
+services:
+  backend-app:
+    build: .
+    container_name: braincalc-server
+    ports:
+      - "${SERVER_IP}:${APP_PORT}:${APP_PORT}"
+    restart: always
+    environment:
+      PORT: ${APP_PORT}
+      PUBLIC_SERVER_IP: "${SERVER_IP}"
+    volumes:
+      - "${DATA_PATH}:/app/data"
+      - "${CACHE_PATH}:/deno-dir"
+    user: "1001:1001"
+    command: deno run --allow-net --allow-read --allow-write=/app/data --allow-env BrainCalcServer.ts
